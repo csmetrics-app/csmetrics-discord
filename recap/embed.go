@@ -95,16 +95,7 @@ func getPlayerMatchResult(
 	player database.MatchPlayer,
 ) (int, int, int) {
 	switch player.Team {
-	case 2:
-		if match.TScore > match.CTScore {
-			return match.TScore, match.CTScore, colorMatchWin
-		}
-		if match.TScore < match.CTScore {
-			return match.TScore, match.CTScore, colorMatchLoss
-		}
-		return match.TScore, match.CTScore, colorMatchDraw
-
-	case 3:
+	case 2: // Stored team 2 corresponds to Counter-Terrorist in match_players.
 		if match.CTScore > match.TScore {
 			return match.CTScore, match.TScore, colorMatchWin
 		}
@@ -112,6 +103,15 @@ func getPlayerMatchResult(
 			return match.CTScore, match.TScore, colorMatchLoss
 		}
 		return match.CTScore, match.TScore, colorMatchDraw
+
+	case 3: // Stored team 3 corresponds to Terrorist in match_players.
+		if match.TScore > match.CTScore {
+			return match.TScore, match.CTScore, colorMatchWin
+		}
+		if match.TScore < match.CTScore {
+			return match.TScore, match.CTScore, colorMatchLoss
+		}
+		return match.TScore, match.CTScore, colorMatchDraw
 
 	default:
 		return match.CTScore, match.TScore, colorMatchDraw
